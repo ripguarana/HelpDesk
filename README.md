@@ -23,6 +23,12 @@ O aplicativo foi feito com HTML, CSS e JavaScript. Os chamados ficam salvos no n
 
 [Abrir o HelpDesk Escolar](https://ripguarana.github.io/HelpDesk/helpdesk-main/index.html)
 
+## Instalação no celular
+
+1. Abra o aplicativo pelo link acima com internet para preparar a cópia offline.
+2. No Android, use **Instalar aplicativo** ou **Adicionar à tela inicial** no menu do navegador. No iPhone, abra no Safari e use **Compartilhar → Adicionar à Tela de Início**.
+3. Abra o HelpDesk pelo ícone e confira se consegue cadastrar e consultar chamados sem internet.
+
 ## Contribuições
 
 Endryl sugeriu o contador por status. Pedro e Marcos sugeriram juntos o filtro combinado por status e prioridade.
