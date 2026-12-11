@@ -93,10 +93,20 @@ h1,
 
 .topo-nav {
     display: flex;
-    gap: 24px;
+    flex-wrap: wrap;
+    gap: 8px 24px;
 }
 
-.topo-nav a {
+.topo-instalar {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.topo-nav a,
+.topo-instalar {
     color: var(--tinta-suave);
     text-decoration: none;
     font-size: 14px;
@@ -106,7 +116,8 @@ h1,
 }
 
 .topo-nav a:hover,
-.topo-nav a.ativo {
+.topo-nav a.ativo,
+.topo-instalar:hover {
     color: var(--tinta);
     border-bottom-color: var(--sinal);
 }
@@ -203,20 +214,10 @@ textarea {
     background: var(--botao-hover);
 }
 
-.botao-instalar {
-    width: auto;
-    margin: 0 0 16px;
-}
-
 .ajuda-instalacao {
-    display: none;
     margin: 0 0 16px;
     color: var(--tinta-suave);
     font-size: 14px;
-}
-
-#instalacao:target .botao-instalar[hidden] + .ajuda-instalacao {
-    display: block;
 }
 
 /* Mensagem de status */
@@ -381,7 +382,7 @@ textarea {
     }
 
     .topo-nav {
-        gap: 18px;
+        gap: 8px 14px;
     }
 
     .conteudo {

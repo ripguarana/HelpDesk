@@ -6,30 +6,32 @@ if ("serviceWorker" in navigator && location.protocol !== "file:" &&
     });
 }
 
-// Mostra o botão quando o navegador oferece a instalação.
 const botaoInstalar = document.getElementById("botao-instalar");
+const ajudaInstalacao = document.getElementById("ajuda-instalacao");
 
-if (botaoInstalar) {
+if (botaoInstalar && ajudaInstalacao) {
     let pedidoInstalacao = null;
+    botaoInstalar.hidden = window.matchMedia("(display-mode: standalone)").matches;
 
     window.addEventListener("beforeinstallprompt", evento => {
         evento.preventDefault();
         pedidoInstalacao = evento;
-        botaoInstalar.hidden = false;
+        ajudaInstalacao.hidden = true;
     });
 
     botaoInstalar.addEventListener("click", async () => {
         if (!pedidoInstalacao) {
+            ajudaInstalacao.hidden = false;
             return;
         }
 
         const pedido = pedidoInstalacao;
         pedidoInstalacao = null;
-        botaoInstalar.hidden = true;
 
         try {
             await pedido.prompt();
         } catch (erro) {
+            ajudaInstalacao.hidden = false;
             console.warn("Não foi possível abrir a instalação pelo botão.", erro);
         }
     });
@@ -37,5 +39,6 @@ if (botaoInstalar) {
     window.addEventListener("appinstalled", () => {
         pedidoInstalacao = null;
         botaoInstalar.hidden = true;
+        ajudaInstalacao.hidden = true;
     });
 }

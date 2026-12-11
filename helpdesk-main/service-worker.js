@@ -1,5 +1,5 @@
 const PREFIXO_CACHE = "helpdesk-escolar-";
-const NOME_CACHE = PREFIXO_CACHE + "v2";
+const NOME_CACHE = PREFIXO_CACHE + "v4";
 
 const ARQUIVOS_OFFLINE = [
     "./",
