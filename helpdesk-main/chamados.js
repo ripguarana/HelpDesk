@@ -1,19 +1,24 @@
 const containerLista = document.getElementById("lista-chamados");
 const mensagemVazia = document.getElementById("mensagem-vazia");
 const filtroStatus = document.getElementById("filtro-status");
+const filtroPrioridade = document.getElementById("filtro-prioridade");
 
 // Renderiza os chamados ao abrir a página.
 renderizarLista();
 
-// Atualiza a lista quando o filtro muda.
+// Atualiza a lista quando algum filtro muda.
 filtroStatus.addEventListener("change", renderizarLista);
+filtroPrioridade.addEventListener("change", renderizarLista);
 
 function renderizarLista() {
-    const statusSelecionado = filtroStatus.value;
+    atualizarContadores();
 
-    const chamados = filtrarPorStatus(statusSelecionado);
+    const chamados = filtrarChamados(
+        filtroStatus.value,
+        filtroPrioridade.value
+    );
 
-    containerLista.innerHTML = "";
+    containerLista.textContent = "";
 
     if (chamados.length === 0) {
         mensagemVazia.hidden = false;
@@ -30,6 +35,15 @@ function renderizarLista() {
             criarCartaoChamado(chamado)
         );
     });
+}
+
+// Atualiza os totais exibidos acima da lista.
+function atualizarContadores() {
+    const totais = contarChamadosPorStatus();
+
+    document.getElementById("total-abertos").textContent = totais.Aberto;
+    document.getElementById("total-andamento").textContent = totais["Em andamento"];
+    document.getElementById("total-resolvidos").textContent = totais.Resolvido;
 }
 
 // Cria um elemento HTML com texto seguro.

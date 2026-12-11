@@ -103,6 +103,36 @@ function filtrarPorStatus(status) {
     );
 }
 
+// Filtra os chamados por status e prioridade.
+function filtrarChamados(status, prioridade) {
+    const chamados = filtrarPorStatus(status);
+
+    if (!prioridade || prioridade === "Todas") {
+        return chamados;
+    }
+
+    return chamados.filter(
+        chamado => chamado.prioridade === prioridade
+    );
+}
+
+// Conta todos os chamados por status.
+function contarChamadosPorStatus() {
+    const totais = {
+        Aberto: 0,
+        "Em andamento": 0,
+        Resolvido: 0
+    };
+
+    listarChamados().forEach(chamado => {
+        if (STATUS_DISPONIVEIS.includes(chamado.status)) {
+            totais[chamado.status] += 1;
+        }
+    });
+
+    return totais;
+}
+
 // Remove um chamado pelo ID.
 function removerChamado(id) {
     const chamados = listarChamados();

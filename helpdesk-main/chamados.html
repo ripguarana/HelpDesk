@@ -12,7 +12,10 @@
 <body>
     <header class="topo">
         <div class="topo-conteudo">
-            <span class="topo-marca">HelpDesk Escolar</span>
+            <span class="topo-marca">
+                <img class="topo-logo" src="imagens/logo-helpdesk.png" width="44" height="44" alt="">
+                HelpDesk Escolar
+            </span>
 
             <nav class="topo-nav">
                 <a href="index.html">Abrir Chamado</a>
@@ -32,16 +35,35 @@
                 </p>
             </div>
 
-            <div class="campo campo-filtro">
-                <label for="filtro-status">Filtrar por status</label>
+            <div class="filtros-lista">
+                <div class="campo campo-filtro">
+                    <label for="filtro-status">Filtrar por status</label>
 
-                <select id="filtro-status">
-                    <option value="Todos">Todos</option>
-                    <option value="Aberto">Aberto</option>
-                    <option value="Em andamento">Em andamento</option>
-                    <option value="Resolvido">Resolvido</option>
-                </select>
+                    <select id="filtro-status">
+                        <option value="Todos">Todos</option>
+                        <option value="Aberto">Aberto</option>
+                        <option value="Em andamento">Em andamento</option>
+                        <option value="Resolvido">Resolvido</option>
+                    </select>
+                </div>
+
+                <div class="campo campo-filtro">
+                    <label for="filtro-prioridade">Filtrar por prioridade</label>
+
+                    <select id="filtro-prioridade">
+                        <option value="Todas">Todas</option>
+                        <option value="Baixa">Baixa</option>
+                        <option value="Média">Média</option>
+                        <option value="Alta">Alta</option>
+                    </select>
+                </div>
             </div>
+        </div>
+
+        <div class="contadores-status" role="status">
+            <span>Abertos <strong id="total-abertos">0</strong></span>
+            <span>Em andamento <strong id="total-andamento">0</strong></span>
+            <span>Resolvidos <strong id="total-resolvidos">0</strong></span>
         </div>
 
         <div id="lista-chamados" class="lista-chamados"></div>
