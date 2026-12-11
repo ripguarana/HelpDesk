@@ -21,7 +21,7 @@ O aplicativo foi feito com HTML, CSS e JavaScript. Os chamados ficam salvos no n
 
 ## Acesso ao aplicativo
 
-Publicação no GitHub Pages pendente.
+[Abrir o HelpDesk Escolar](https://ripguarana.github.io/HelpDesk/helpdesk-main/index.html)
 
 ## Contribuições
 
