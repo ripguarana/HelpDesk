@@ -25,8 +25,10 @@ O aplicativo foi feito com HTML, CSS e JavaScript. Os chamados ficam salvos no n
 
 ## Instalação no celular
 
-1. Abra o aplicativo pelo link acima com internet para preparar a cópia offline.
-2. No Android, use **Instalar aplicativo** ou **Adicionar à tela inicial** no menu do navegador. No iPhone, abra no Safari e use **Compartilhar → Adicionar à Tela de Início**.
+[Instalar o HelpDesk no Android](https://ripguarana.github.io/HelpDesk/helpdesk-main/index.html#instalacao)
+
+1. Abra o aplicativo com internet para preparar a cópia offline.
+2. No Chrome do Android, toque em **Instalar aplicativo** e confirme. Se o botão estiver oculto, procure **Instalar** no menu do Chrome. No iPhone, abra no Safari e use **Compartilhar → Adicionar à Tela de Início**.
 3. Abra o HelpDesk pelo ícone e confira se consegue cadastrar e consultar chamados sem internet.
 
 ## Contribuições

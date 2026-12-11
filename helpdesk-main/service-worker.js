@@ -1,5 +1,5 @@
 const PREFIXO_CACHE = "helpdesk-escolar-";
-const NOME_CACHE = PREFIXO_CACHE + "v1";
+const NOME_CACHE = PREFIXO_CACHE + "v2";
 
 const ARQUIVOS_OFFLINE = [
     "./",
@@ -41,6 +41,7 @@ self.addEventListener("fetch", evento => {
     const requisicao = evento.request;
     const url = new URL(requisicao.url);
     url.search = "";
+    url.hash = "";
 
     if (requisicao.method !== "GET" || !URLS_OFFLINE.includes(url.href)) {
         return;

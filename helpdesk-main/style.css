@@ -203,6 +203,22 @@ textarea {
     background: var(--botao-hover);
 }
 
+.botao-instalar {
+    width: auto;
+    margin: 0 0 16px;
+}
+
+.ajuda-instalacao {
+    display: none;
+    margin: 0 0 16px;
+    color: var(--tinta-suave);
+    font-size: 14px;
+}
+
+#instalacao:target .botao-instalar[hidden] + .ajuda-instalacao {
+    display: block;
+}
+
 /* Mensagem de status */
 
 .mensagem-status {
