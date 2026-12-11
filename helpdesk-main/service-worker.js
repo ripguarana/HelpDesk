@@ -1,5 +1,5 @@
 const PREFIXO_CACHE = "helpdesk-escolar-";
-const NOME_CACHE = PREFIXO_CACHE + "v4";
+const NOME_CACHE = PREFIXO_CACHE + "v5";
 
 const ARQUIVOS_OFFLINE = [
     "./",
@@ -18,8 +18,12 @@ const URLS_OFFLINE = ARQUIVOS_OFFLINE.map(arquivo => new URL(arquivo, self.locat
 
 // Guarda os arquivos antes de liberar o modo offline.
 self.addEventListener("install", evento => {
+    const arquivos = ARQUIVOS_OFFLINE.map(arquivo =>
+        new Request(arquivo, { cache: "reload" })
+    );
+
     evento.waitUntil(
-        caches.open(NOME_CACHE).then(cache => cache.addAll(ARQUIVOS_OFFLINE))
+        caches.open(NOME_CACHE).then(cache => cache.addAll(arquivos))
     );
 });
 
